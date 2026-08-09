@@ -1,0 +1,331 @@
+{
+  "profile": {
+    "name": "Athar Hasan Hosny",
+    "shortName": "Athar Hasan",
+    "initials": "AH",
+    "headline": "Senior Flutter Developer",
+    "roles": [
+      "Senior Flutter Developer",
+      "Clean Architecture Advocate",
+      "Real-Time Systems Builder",
+      "Mobile Application Developer"
+    ],
+    "summary": "Senior Flutter Developer with 4+ years of hands-on experience building scalable, high-performance cross-platform applications across LegalTech, Transportation, AI-powered, and Marketplace domains. Delivered two production-grade Flutter applications in 6 months, published to the App Store and Google Play with a 0% crash rate to date.",
+    "focus": "Clean Architecture, real-time systems (chat, voice, video, live tracking), payment integrations, CI/CD pipelines, and AI-assisted development workflows.",
+    "location": "Cairo, Egypt",
+    "availability": "Open to remote roles worldwide",
+    "email": "athar_h12@yahoo.com",
+    "cvAssetPath": "assets/docs/Athar_Hasan_Senior_Flutter_resume.pdf",
+    "cvUrl": ""
+  },
+  "stats": [
+    { "value": 4, "suffix": "+", "label": "Years of experience" },
+    { "value": 2, "suffix": "", "label": "Apps shipped in 6 months" },
+    { "value": 0, "suffix": "%", "label": "Crash rate to date" },
+    { "value": 4, "suffix": "", "label": "Industry domains" }
+  ],
+  "experiences": [
+    {
+      "role": "Senior Mobile Developer",
+      "company": "8Com Limited",
+      "location": "United Kingdom (Remote)",
+      "period": "Feb 2026 — Present",
+      "isCurrent": true,
+      "highlights": [
+        "Leading development of two interconnected Flutter applications within a scalable LegalTech ecosystem for lawyers and clients; shipped both apps to Android and iOS within 6 months with a 0% crash rate to date",
+        "Built real-time chat, voice, and video consultation systems using Agora and Firebase Firestore",
+        "Developed intelligent lawyer onboarding, recommendation, scheduling, and case management workflows",
+        "Integrated secure payment systems using Stripe and PayPal; built legal document management and financial payout workflows",
+        "Applied modular, scalable Clean Architecture and performance optimization strategies",
+        "Collaborated closely with backend, product, and UI/UX teams to deliver production-ready solutions"
+      ],
+      "tech": ["Flutter", "Agora", "Firestore", "Stripe", "PayPal", "Clean Architecture"]
+    },
+    {
+      "role": "Senior Flutter Developer",
+      "company": "Lookfindr",
+      "location": "Saudi Arabia (Remote)",
+      "period": "Mar 2025 — Aug 2025",
+      "isCurrent": false,
+      "highlights": [
+        "Led development of a dual-sided salon platform serving clients, salon owners, and team members in the Saudi market",
+        "Built booking systems, scheduling workflows, calendar management, and real-time operational updates",
+        "Integrated Google Maps, push notifications, deep linking, and offline-first functionality",
+        "Optimized performance and responsiveness across low-end and high-frequency-usage devices",
+        "Applied scalable architecture patterns using Clean Architecture and Cubit"
+      ],
+      "tech": ["Flutter", "Cubit", "Google Maps", "Deep Linking", "Offline-First"]
+    },
+    {
+      "role": "Flutter Developer",
+      "company": "SalamDev",
+      "location": "Canada (Remote)",
+      "period": "Apr 2024 — Mar 2025",
+      "isCurrent": false,
+      "highlights": [
+        "Led development of Ride Unity, a multi-role transportation platform with secure authentication (Azure AD B2C) and live tracking",
+        "Implemented real-time routing, notifications, WebSocket/SignalR communication, and localization support",
+        "Directed Flutter team workflows, including architecture planning, code reviews, and task distribution",
+        "Designed scalable project structures using Clean Architecture and Dependency Injection",
+        "Mentored developers and improved code maintainability and team productivity"
+      ],
+      "tech": ["Flutter", "Azure AD B2C", "SignalR", "WebSocket", "HERE Maps", "Localization"]
+    },
+    {
+      "role": "Flutter Developer",
+      "company": "Freelance",
+      "location": "Remote — ongoing alongside full-time roles",
+      "period": "2022 — Present",
+      "isCurrent": true,
+      "highlights": [
+        "Delivered scalable mobile applications across AI, transportation, marketplace, and service-based industries",
+        "Partnered directly with clients to translate business requirements into production-ready Flutter applications",
+        "Built real-time systems, AI-powered user flows, map integrations, and payment workflows"
+      ],
+      "tech": ["Flutter", "Firebase", "REST APIs", "Supabase", "Payments"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "legal_consultation",
+      "name": "Legal Consultation Platform",
+      "tagline": "Lawyer & Client apps",
+      "company": "8Com Limited",
+      "period": "Feb 2026 — Present",
+      "mock": "chat",
+      "accentHex": "0xFF22D3EE",
+      "description": "Dual applications connecting clients with lawyers and legal offices, built for secure real-time consultation at scale.",
+      "highlights": [
+        "Secure real-time chat, voice, and video consultations powered by Agora",
+        "Scheduling, case management, and legal document handling",
+        "Stripe and PayPal payments with financial payout workflows",
+        "Lawyer recommendation and onboarding flows",
+        "Shipped to App Store and Google Play with a 0% crash rate"
+      ],
+      "tech": ["Flutter", "Agora", "Firebase", "Stripe", "PayPal"],
+      "storeLinks": [
+        {
+          "label": "Lawyer · Google Play",
+          "store": "play",
+          "url": "https://play.google.com/store/apps/details?id=com.alguoaizani.lawyer"
+        },
+        {
+          "label": "Lawyer · App Store",
+          "store": "appStore",
+          "url": "https://apps.apple.com/us/app/%D8%A7%D9%84%D8%AE%D8%A8%D9%8A%D8%B1-%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%A1/id6790324269"
+        },
+        {
+          "label": "Client · Google Play",
+          "store": "play",
+          "url": "https://play.google.com/store/apps/details?id=com.alguoaizani.client"
+        }
+      ]
+    },
+    {
+      "id": "ride_unity",
+      "name": "Ride Unity",
+      "tagline": "Multi-role transportation platform",
+      "company": "SalamDev",
+      "period": "Apr 2024 — Mar 2025",
+      "mock": "map",
+      "accentHex": "0xFF8B5CF6",
+      "description": "A transportation platform with live tracking and real-time routing across rider, driver, and operator roles.",
+      "highlights": [
+        "Live tracking and real-time routing on maps",
+        "Secure authentication with Azure AD B2C",
+        "WebSocket / SignalR real-time communication",
+        "Push notifications and multi-language localization",
+        "Clean Architecture with dependency injection across the team"
+      ],
+      "tech": ["Flutter", "Azure AD B2C", "SignalR", "HERE Maps", "WebSocket"]
+    },
+    {
+      "id": "aitripmate",
+      "name": "AITripMate",
+      "tagline": "AI travel planner",
+      "company": "Freelance",
+      "period": "Jun 2025 — Jul 2025",
+      "mock": "trip",
+      "accentHex": "0xFFF472B6",
+      "description": "An AI-assisted travel planning app generating personalized Europe trip recommendations.",
+      "highlights": [
+        "Adaptive AI recommendation flows for personalized itineraries",
+        "Smart UX flows that shorten planning to a few taps",
+        "API optimization and response caching techniques",
+        "Firebase-backed persistence and analytics"
+      ],
+      "tech": ["Flutter", "Firebase", "AI Recommendations", "REST APIs"],
+      "storeLinks": [
+        {
+          "label": "Google Play",
+          "store": "play",
+          "url": "https://play.google.com/store/apps/details?id=com.aitripmate.aitripmate"
+        },
+        {
+          "label": "App Store · Hanno",
+          "store": "appStore",
+          "url": "https://apps.apple.com/us/app/hanno-ai-trip-planner/id6749690355"
+        }
+      ]
+    },
+    {
+      "id": "lookfindr_salon",
+      "name": "Lookfindr",
+      "tagline": "Dual-sided salon platform",
+      "company": "Lookfindr — Saudi Arabia",
+      "period": "Mar 2025 — Aug 2025",
+      "mock": "booking",
+      "accentHex": "0xFF34D399",
+      "description": "A booking platform serving clients, salon owners, and team members in the Saudi market.",
+      "highlights": [
+        "Booking, scheduling, and calendar management workflows",
+        "Real-time operational updates for salon teams",
+        "Google Maps, push notifications, and deep linking",
+        "Offline-first functionality for unstable connections",
+        "Tuned for low-end, high-frequency-usage devices"
+      ],
+      "tech": ["Flutter", "Cubit", "Google Maps", "Offline-First", "Deep Linking"],
+      "storeLinks": [
+        {
+          "label": "Client app",
+          "store": "play",
+          "url": "https://play.google.com/store/apps/details?id=com.naya.lookfindr"
+        },
+        {
+          "label": "Business app",
+          "store": "play",
+          "url": "https://play.google.com/store/apps/details?id=com.naya.lookfindr.business"
+        }
+      ]
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "Mobile Development",
+      "icon": "mobile",
+      "skills": ["Flutter", "Dart", "REST APIs", "Firebase", "Supabase", "WebSocket", "SignalR"]
+    },
+    {
+      "title": "Architecture & Engineering",
+      "icon": "architecture",
+      "skills": [
+        "Clean Architecture",
+        "Modular Architecture",
+        "Feature-based Architecture",
+        "Scalable Mobile Systems",
+        "Offline-First Applications",
+        "Performance Optimization"
+      ]
+    },
+    {
+      "title": "Maps & Real-Time Systems",
+      "icon": "map",
+      "skills": ["Google Maps", "HERE Maps", "Real-time Tracking", "Agora", "Firebase Firestore"]
+    },
+    {
+      "title": "State Management",
+      "icon": "state",
+      "skills": ["Bloc", "Cubit", "Provider"]
+    },
+    {
+      "title": "Authentication & Security",
+      "icon": "security",
+      "skills": ["Azure AD B2C", "Firebase Auth", "Secure Payment Integrations"]
+    },
+    {
+      "title": "DevOps & Delivery",
+      "icon": "devops",
+      "skills": ["CI/CD Pipelines", "App Store & Google Play Deployment", "Git/GitHub", "Agile/Scrum"]
+    },
+    {
+      "title": "AI & Productivity",
+      "icon": "ai",
+      "skills": [
+        "AI-Assisted Development",
+        "Prompt Engineering",
+        "GitHub Copilot",
+        "Claude AI",
+        "Cursor",
+        "AI-powered Debugging & Optimization",
+        "LLM Workflow Integration"
+      ]
+    },
+    {
+      "title": "Testing & Quality",
+      "icon": "testing",
+      "skills": ["Unit Testing", "Widget Testing", "Integration Testing", "Code Review"]
+    }
+  ],
+  "credentials": [
+    {
+      "title": "Software Engineering",
+      "issuer": "ALX Africa",
+      "period": "2023 — 2024",
+      "note": "Programming Foundations: Algorithms"
+    },
+    {
+      "title": "Flutter Development",
+      "issuer": "Developer Student Clubs, Al-Azhar University",
+      "period": "Mar 2021 — May 2021",
+      "note": ""
+    },
+    {
+      "title": "Android & Flutter",
+      "issuer": "YAT Center (Ministry of Communications)",
+      "period": "Sep 2020 — Nov 2020",
+      "note": ""
+    },
+    {
+      "title": "Career Transition to Software Development",
+      "issuer": "Professional Certification",
+      "period": "2019",
+      "note": ""
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Sc. of Commerce, Accounting Department",
+      "school": "Assiut University",
+      "location": "Assiut, Egypt",
+      "period": "Jun 2010"
+    }
+  ],
+  "contactChannels": [
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "athar_h12@yahoo.com",
+      "url": "mailto:athar_h12@yahoo.com"
+    },
+    {
+      "type": "phone",
+      "label": "Phone",
+      "value": "+20 112 622 3833",
+      "url": "tel:+201126223833"
+    },
+    {
+      "type": "whatsapp",
+      "label": "WhatsApp",
+      "value": "+20 112 622 3833",
+      "url": "https://wa.me/201126223833"
+    },
+    {
+      "type": "linkedin",
+      "label": "LinkedIn",
+      "value": "linkedin.com/in/atharhasan",
+      "url": "https://linkedin.com/in/atharhasan"
+    },
+    {
+      "type": "github",
+      "label": "GitHub",
+      "value": "github.com/atharhasan",
+      "url": "https://github.com/atharhasan"
+    },
+    {
+      "type": "location",
+      "label": "Location",
+      "value": "Cairo, Egypt",
+      "url": ""
+    }
+  ]
+}

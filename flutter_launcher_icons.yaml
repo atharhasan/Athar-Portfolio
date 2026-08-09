@@ -1,0 +1,28 @@
+# Generates the browser favicon, PWA icons, and Android/iOS launcher icons.
+#
+#   dart run tool/generate_brand_icons.dart   # lockup -> icon artwork
+#   dart run flutter_launcher_icons           # artwork -> every platform
+#
+# Sources live in assets/brand/ and are deliberately NOT declared in pubspec's
+# asset list: they are build inputs, not app assets, and would only add weight
+# to the bundle.
+flutter_launcher_icons:
+  # Emblem only, cropped from the full lockup by tool/generate_brand_icons.dart.
+  # The wordmark is left out on purpose — it is illegible below ~64px.
+  image_path: "assets/brand/app_icon.png"
+
+  android: true
+  # Matches the artwork's own canvas and the site's background, so the masked
+  # icon looks continuous rather than a dark square on a coloured plate.
+  adaptive_icon_background: "#05070F"
+  adaptive_icon_foreground: "assets/brand/app_icon_foreground.png"
+
+  ios: true
+  # The App Store rejects icons with an alpha channel.
+  remove_alpha_ios: true
+
+  web:
+    generate: true
+    image_path: "assets/brand/app_icon.png"
+    background_color: "#05070F"
+    theme_color: "#05070F"
