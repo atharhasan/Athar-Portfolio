@@ -1,15 +1,12 @@
-include: package:flutter_lints/flutter.yaml
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+#
+# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
+# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
+# invoked from the command line by running `flutter analyze`.
 
-linter:
-  rules:
-    # Architecture and correctness guards that flutter_lints leaves off by default.
-    - always_declare_return_types
-    - avoid_dynamic_calls
-    - prefer_final_locals
-    - require_trailing_commas
-    - unawaited_futures
-    - use_super_parameters
-
+# The following line activates a set of recommended lints for Flutter apps,
+# packages, and plugins designed to encourage good coding practices.
 analyzer:
   errors:
     # Missing `const` is a performance defect in this project, not a style nit.
@@ -23,3 +20,16 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Architecture and correctness guards that flutter_lints leaves off by default.
+    always_declare_return_types: true
+    avoid_dynamic_calls: true
+    prefer_final_locals: true
+    require_trailing_commas: true
+    unawaited_futures: true
+    use_super_parameters: true
+    # Public named constructor arguments intentionally initialize private fields.
+    prefer_initializing_formals: false
