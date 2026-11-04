@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// The living canvas behind the whole page: a slow aurora of coloured light,
-/// a parallax star field and a faint perspective grid.
+/// a parallax star field and a softly lit grid.
 ///
 /// Performance notes:
 /// * The blobs are plain gradient boxes moved by [Transform] inside
@@ -116,7 +116,14 @@ class _AuroraBackgroundState extends State<AuroraBackground>
                 ),
                 RepaintBoundary(
                   child: CustomPaint(
-                    painter: _GridPainter(color: palette.starField.withValues(alpha: 0.35)),
+                    painter: _GridPainter(
+                      verticalColor: palette.cyan.withValues(
+                        alpha: context.isDarkMode ? 0.14 : 0.08,
+                      ),
+                      horizontalColor: palette.violet.withValues(
+                        alpha: context.isDarkMode ? 0.12 : 0.07,
+                      ),
+                    ),
                   ),
                 ),
                 RepaintBoundary(
@@ -260,25 +267,37 @@ class _StarFieldPainter extends CustomPainter {
 }
 
 class _GridPainter extends CustomPainter {
-  const _GridPainter({required this.color});
+  const _GridPainter({
+    required this.verticalColor,
+    required this.horizontalColor,
+  });
 
-  final Color color;
+  final Color verticalColor;
+  final Color horizontalColor;
 
   @override
   void paint(Canvas canvas, Size size) {
     const spacing = 72.0;
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1;
+    final glow = Paint()..strokeWidth = 6;
+    final line = Paint()..strokeWidth = 1;
 
+    glow.color = verticalColor.withValues(alpha: verticalColor.a * 0.25);
+    line.color = verticalColor;
     for (double x = 0; x < size.width; x += spacing) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), glow);
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), line);
     }
+
+    glow.color = horizontalColor.withValues(alpha: horizontalColor.a * 0.25);
+    line.color = horizontalColor;
     for (double y = 0; y < size.height; y += spacing) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), glow);
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
     }
   }
 
   @override
-  bool shouldRepaint(_GridPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_GridPainter oldDelegate) =>
+      oldDelegate.verticalColor != verticalColor ||
+      oldDelegate.horizontalColor != horizontalColor;
 }
