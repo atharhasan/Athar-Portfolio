@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "dart",
+            "request": "launch",
+            "name": "Run Flutter web on localhost:8080",
+            "program": "lib/main.dart",
+            "deviceId": "web-server",
+            "toolArgs": ["--web-hostname", "127.0.0.1", "--web-port", "8080"]
+        }
+    ]
+}

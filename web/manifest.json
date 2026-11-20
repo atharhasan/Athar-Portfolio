@@ -1,12 +1,12 @@
 {
-    "name": "athar_portfolio",
-    "short_name": "athar_portfolio",
+    "name": "Athar Hasan — Senior Flutter Developer",
+    "short_name": "Athar Hasan",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#171421",
+    "theme_color": "#171421",
+    "description": "Portfolio of Athar Hasan Hosny — Senior Flutter Developer building scalable cross-platform apps.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
