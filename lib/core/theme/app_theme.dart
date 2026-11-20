@@ -48,7 +48,7 @@ abstract final class AppTheme {
           side: BorderSide(color: palette.glassBorder),
         ),
       ),
-      // The aurora canvas is painted behind everything, so Material surfaces
+      // The page canvas is painted behind everything, so Material surfaces
       // must not paint their own opaque background.
       canvasColor: Colors.transparent,
       splashFactory: InkRipple.splashFactory,

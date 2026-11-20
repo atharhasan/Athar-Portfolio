@@ -8,13 +8,15 @@ enum ProjectMock {
   chat,
   map,
   trip,
-  booking;
+  booking,
+  shop;
 
   static ProjectMock fromKey(String key) => switch (key) {
         'chat' => ProjectMock.chat,
         'map' => ProjectMock.map,
         'trip' => ProjectMock.trip,
         'booking' => ProjectMock.booking,
+        'shop' => ProjectMock.shop,
         _ => ProjectMock.chat,
       };
 }

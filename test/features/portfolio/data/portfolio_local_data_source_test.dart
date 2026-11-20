@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:athar_portfolio/core/constants/app_assets.dart';
 import 'package:athar_portfolio/core/error/exceptions.dart';
 import 'package:athar_portfolio/features/portfolio/data/datasources/portfolio_local_data_source.dart';
+import 'package:athar_portfolio/features/portfolio/domain/entities/project.dart';
 import 'package:athar_portfolio/features/portfolio/domain/entities/store_link.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -91,7 +92,8 @@ void main() {
     expect(
       File(cvPath).existsSync(),
       isTrue,
-      reason: 'profile.cvAssetPath points at "$cvPath", which is not in the repo',
+      reason:
+          'profile.cvAssetPath points at "$cvPath", which is not in the repo',
     );
   });
 
@@ -99,7 +101,8 @@ void main() {
     final raw = await File(AppAssets.portfolioData).readAsString();
     final portfolio = await dataSourceWith(raw).loadPortfolio();
 
-    final published = portfolio.projects.where((project) => project.isPublished);
+    final published =
+        portfolio.projects.where((project) => project.isPublished);
     expect(published, isNotEmpty);
 
     for (final project in published) {
@@ -115,18 +118,34 @@ void main() {
       }
     }
 
-    // The LegalTech platform ships two apps across both stores. Asserted as
-    // "more than one listing, on both stores" rather than a fixed count — the
-    // client iOS listing is still in review and will be appended.
-    final legal = portfolio.projects.firstWhere((project) => project.id == 'legal_consultation');
-    expect(legal.storeLinks.length, greaterThan(1));
+    // The LegalTech platform now lists both lawyer and client apps on both stores.
+    final legal = portfolio.projects
+        .firstWhere((project) => project.id == 'legal_consultation');
+    expect(legal.storeLinks.length, 4);
     expect(legal.isOnAppStore, isTrue);
     expect(
       legal.storeLinks.any((link) => link.store == AppStoreKind.googlePlay),
       isTrue,
     );
+    expect(
+      legal.storeLinks.any(
+        (link) =>
+            link.label == 'Client · App Store' &&
+            link.store == AppStoreKind.appStore &&
+            Uri.parse(link.url).pathSegments.last == 'id6790777158',
+      ),
+      isTrue,
+    );
 
-    final trip = portfolio.projects.firstWhere((project) => project.id == 'aitripmate');
+    final trip =
+        portfolio.projects.firstWhere((project) => project.id == 'aitripmate');
     expect(trip.isOnAppStore, isTrue);
+
+    final stores = portfolio.projects
+        .firstWhere((project) => project.id == 'eightcom_stores');
+    expect(stores.mock, ProjectMock.shop);
+    expect(stores.storeLinks.single.store, AppStoreKind.googlePlay);
+    expect(stores.storeLinks.single.url, contains('com.eightcomstores.beauty'));
+    expect(stores.isOnAppStore, isFalse);
   });
 }

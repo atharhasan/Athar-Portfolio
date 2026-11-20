@@ -33,7 +33,8 @@ class ContactRepositoryImpl implements ContactRepository {
       return const Failed<void>(LinkLaunchFailure('No recipient configured'));
     }
     return _guard(
-      () => _launcher.open(MailtoBuilder.build(recipient: recipient, message: message)),
+      () => _launcher
+          .open(MailtoBuilder.build(recipient: recipient, message: message)),
     );
   }
 
@@ -66,7 +67,13 @@ class ContactRepositoryImpl implements ContactRepository {
       return Failed<void>(UnknownFailure(error.toString()));
     }
     if (uri == null) {
-      return const Failed<void>(LinkLaunchFailure('No CV file or URL is configured'));
+      return const Failed<void>(
+        LinkLaunchFailure('No CV file or URL is configured'),
+      );
+    }
+    if (_isWebPlatform && source.hasAsset && uri.scheme.isEmpty) {
+      final filename = source.assetPath.split('/').last;
+      return _guard(() => _launcher.download(uri!, filename: filename));
     }
     return _guard(() => _launcher.open(uri!, newTab: true));
   }
@@ -75,7 +82,9 @@ class ContactRepositoryImpl implements ContactRepository {
   /// platforms cannot hand an asset to an external viewer, so they need the
   /// hosted copy.
   Future<Uri?> _resolveCv(CvSource source) async {
-    if (_isWebPlatform && source.hasAsset && await _cvAssets.exists(source.assetPath)) {
+    if (_isWebPlatform &&
+        source.hasAsset &&
+        await _cvAssets.exists(source.assetPath)) {
       return Uri.parse('assets/${source.assetPath}');
     }
     if (source.hasExternalUrl) return Uri.tryParse(source.externalUrl.trim());

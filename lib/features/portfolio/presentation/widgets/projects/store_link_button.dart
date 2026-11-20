@@ -55,9 +55,8 @@ class _StoreLinkButtonState extends State<StoreLinkButton> {
             ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-              color: _hovered
-                  ? accent.withValues(alpha: 0.18)
-                  : palette.glassFill,
+              color:
+                  _hovered ? accent.withValues(alpha: 0.18) : palette.glassFill,
               border: Border.all(
                 color: _hovered
                     ? accent.withValues(alpha: 0.8)
@@ -78,15 +77,23 @@ class _StoreLinkButtonState extends State<StoreLinkButton> {
               children: <Widget>[
                 Icon(_iconFor(widget.link.store), size: 16, color: accent),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  widget.link.label,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: palette.textPrimary,
-                        fontSize: 13,
-                      ),
+                Flexible(
+                  child: Text(
+                    widget.link.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: palette.textPrimary,
+                          fontSize: 13,
+                        ),
+                  ),
                 ),
                 const SizedBox(width: 6),
-                Icon(Icons.arrow_outward_rounded, size: 13, color: palette.textMuted),
+                Icon(
+                  Icons.arrow_outward_rounded,
+                  size: 13,
+                  color: palette.textMuted,
+                ),
               ],
             ),
           ),
@@ -108,8 +115,10 @@ class PublishedBadge extends StatelessWidget {
     if (storeLinks.isEmpty) return const SizedBox.shrink();
 
     final palette = context.palette;
-    final onPlay = storeLinks.any((link) => link.store == AppStoreKind.googlePlay);
-    final onAppStore = storeLinks.any((link) => link.store == AppStoreKind.appStore);
+    final onPlay =
+        storeLinks.any((link) => link.store == AppStoreKind.googlePlay);
+    final onAppStore =
+        storeLinks.any((link) => link.store == AppStoreKind.appStore);
 
     final label = switch ((onPlay, onAppStore)) {
       (true, true) => 'LIVE ON PLAY & APP STORE',
@@ -130,7 +139,8 @@ class PublishedBadge extends StatelessWidget {
           Container(
             width: 5,
             height: 5,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: palette.mint),
+            decoration:
+                BoxDecoration(shape: BoxShape.circle, color: palette.mint),
           ),
           const SizedBox(width: 6),
           Flexible(

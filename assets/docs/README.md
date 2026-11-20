@@ -3,12 +3,12 @@
 The CV served by the hero's "Download CV" button lives here:
 
 ```
-assets/docs/Athar_Hasan_Senior_Flutter_resume.pdf
+assets/docs/Athar_Hasan_Senior_Flutter_Resume_Updated.pdf
 ```
 
-To publish a new version, replace that file. If you rename it, update
-`profile.cvAssetPath` in `assets/data/portfolio.json` to match — the button hides itself
-when the configured file is missing, so the page never offers a broken download.
+To publish a new version, add the PDF here and update `profile.cvAssetPath`
+in `assets/data/portfolio.json` to match. A new filename also avoids serving
+a stale cached CV. The button hides itself when the configured file is missing.
 
 The visitor downloads it under this exact filename, so keep the name presentable.
 

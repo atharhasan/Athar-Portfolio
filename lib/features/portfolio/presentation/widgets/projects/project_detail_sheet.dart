@@ -14,7 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Full case study. A frosted sheet on mobile, a centred glass dialog on
 /// desktop — same content, presented the way each platform expects.
 Future<void> showProjectDetail(BuildContext context, Project project) {
-  final accent = Color(project.accentArgb);
+  final accent = context.palette.cyan;
 
   // A modal lives on its own route, so the page's providers are not in scope:
   // the cubit is captured here and handed down explicitly.
@@ -86,14 +86,16 @@ class _DetailPanel extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             project.period,
-                            style: AppTextStyles.mono(color: accent, fontSize: 11),
+                            style:
+                                AppTextStyles.mono(color: accent, fontSize: 11),
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(project.name, style: textTheme.headlineSmall),
                           const SizedBox(height: 2),
                           Text(
                             '${project.tagline} · ${project.company}',
-                            style: textTheme.bodySmall?.copyWith(color: palette.textMuted),
+                            style: textTheme.bodySmall
+                                ?.copyWith(color: palette.textMuted),
                           ),
                         ],
                       ),
@@ -144,16 +146,26 @@ class _DetailPanel extends StatelessWidget {
                         const SizedBox(height: AppSpacing.md),
                         for (final highlight in project.highlights)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                            padding:
+                                const EdgeInsets.only(bottom: AppSpacing.sm),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 Padding(
                                   padding: const EdgeInsets.only(top: 3),
-                                  child: Icon(Icons.check_rounded, size: 15, color: accent),
+                                  child: Icon(
+                                    Icons.check_rounded,
+                                    size: 15,
+                                    color: accent,
+                                  ),
                                 ),
                                 const SizedBox(width: AppSpacing.sm),
-                                Expanded(child: Text(highlight, style: textTheme.bodyMedium)),
+                                Expanded(
+                                  child: Text(
+                                    highlight,
+                                    style: textTheme.bodyMedium,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -162,7 +174,8 @@ class _DetailPanel extends StatelessWidget {
                           spacing: AppSpacing.sm,
                           runSpacing: AppSpacing.sm,
                           children: <Widget>[
-                            for (final tech in project.tech) TechChip(tech, accent: accent),
+                            for (final tech in project.tech)
+                              TechChip(tech, accent: accent),
                           ],
                         ),
                       ],

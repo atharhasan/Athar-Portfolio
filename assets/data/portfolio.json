@@ -15,7 +15,7 @@
     "location": "Cairo, Egypt",
     "availability": "Open to remote roles worldwide",
     "email": "athar_h12@yahoo.com",
-    "cvAssetPath": "assets/docs/Athar_Hasan_Senior_Flutter_resume.pdf",
+    "cvAssetPath": "assets/docs/Athar_Hasan_Senior_Flutter_Resume_Updated.pdf",
     "cvUrl": ""
   },
   "stats": [
@@ -36,10 +36,11 @@
         "Built real-time chat, voice, and video consultation systems using Agora and Firebase Firestore",
         "Developed intelligent lawyer onboarding, recommendation, scheduling, and case management workflows",
         "Integrated secure payment systems using Stripe and PayPal; built legal document management and financial payout workflows",
+        "Built 8COM Stores from scratch, integrating the Shopify API to bring eight specialist stores into one shopping app",
         "Applied modular, scalable Clean Architecture and performance optimization strategies",
         "Collaborated closely with backend, product, and UI/UX teams to deliver production-ready solutions"
       ],
-      "tech": ["Flutter", "Agora", "Firestore", "Stripe", "PayPal", "Clean Architecture"]
+      "tech": ["Flutter", "Agora", "Firestore", "Stripe", "PayPal", "Shopify API", "Clean Architecture"]
     },
     {
       "role": "Senior Flutter Developer",
@@ -118,6 +119,34 @@
           "label": "Client · Google Play",
           "store": "play",
           "url": "https://play.google.com/store/apps/details?id=com.alguoaizani.client"
+        },
+        {
+          "label": "Client · App Store",
+          "store": "appStore",
+          "url": "https://apps.apple.com/eg/app/%D8%A7%D9%84%D8%AE%D8%A8%D9%8A%D8%B1-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1/id6790777158"
+        }
+      ]
+    },
+    {
+      "id": "eightcom_stores",
+      "name": "8COM Stores",
+      "tagline": "One app, eight specialist stores",
+      "company": "8Com Limited",
+      "period": "Sep 2026 — Present",
+      "mock": "shop",
+      "accentHex": "0xFFFFB86B",
+      "description": "A Flutter shopping app powered by Shopify, bringing beauty and health, technology, fashion, kids, car parts, pets, fresh goods, and tools and appliances into one mobile storefront.",
+      "highlights": [
+        "Built the Flutter shopping app from scratch",
+        "Integrated Shopify-backed products and collections",
+        "Created a unified shopping experience across eight specialist stores"
+      ],
+      "tech": ["Flutter", "Dart", "Shopify API", "E-commerce"],
+      "storeLinks": [
+        {
+          "label": "Google Play",
+          "store": "play",
+          "url": "https://play.google.com/store/apps/details?id=com.eightcomstores.beauty"
         }
       ]
     },

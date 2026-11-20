@@ -44,7 +44,7 @@ class _GradientButtonState extends State<GradientButton> {
     final active = _hovered && enabled;
 
     final foreground = filled
-        ? (context.isDarkMode ? const Color(0xFF04070F) : Colors.white)
+        ? (context.isDarkMode ? const Color(0xFF21172F) : Colors.white)
         : palette.textPrimary;
 
     final content = Row(
@@ -82,21 +82,21 @@ class _GradientButtonState extends State<GradientButton> {
           curve: Curves.easeOut,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-            gradient: filled ? palette.brandGradient : null,
-            color: filled ? null : palette.glassFill,
+            color: filled ? palette.cyan : palette.surface,
             border: filled
                 ? null
                 : Border.all(
-                    color: active ? palette.cyan.withValues(alpha: 0.8) : palette.glassBorder,
+                    color: active
+                        ? palette.cyan.withValues(alpha: 0.8)
+                        : palette.glassBorder,
                   ),
             boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: (filled ? palette.violet : palette.cyan)
-                    .withValues(alpha: active ? 0.45 : 0.18),
-                blurRadius: active ? 34 : 20,
-                spreadRadius: active ? -4 : -8,
-                offset: const Offset(0, 10),
-              ),
+              if (filled)
+                BoxShadow(
+                  color: palette.cyan.withValues(alpha: active ? 0.20 : 0.10),
+                  blurRadius: active ? 24 : 14,
+                  offset: const Offset(0, 7),
+                ),
             ],
           ),
           child: Material(

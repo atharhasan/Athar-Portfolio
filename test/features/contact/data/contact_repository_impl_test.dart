@@ -23,7 +23,8 @@ void main() {
     message: 'Can we talk about a Flutter build?',
   );
 
-  ContactRepositoryImpl repository({bool isWeb = false}) => ContactRepositoryImpl(
+  ContactRepositoryImpl repository({bool isWeb = false}) =>
+      ContactRepositoryImpl(
         launcher: launcher,
         cvAssets: cvAssets,
         isWebPlatform: isWeb,
@@ -35,6 +36,8 @@ void main() {
     launcher = _MockLauncher();
     cvAssets = _MockCvAssets();
     when(() => launcher.open(any(), newTab: any(named: 'newTab')))
+        .thenAnswer((_) async {});
+    when(() => launcher.download(any(), filename: any(named: 'filename')))
         .thenAnswer((_) async {});
   });
 
@@ -54,8 +57,10 @@ void main() {
       expect(captured.path, 'athar_h12@yahoo.com');
     });
 
-    test('fails without opening anything when no recipient is configured', () async {
-      final result = await repository().sendMessage(message: message, recipient: '  ');
+    test('fails without opening anything when no recipient is configured',
+        () async {
+      final result =
+          await repository().sendMessage(message: message, recipient: '  ');
 
       expect((result as Failed<void>).failure, isA<LinkLaunchFailure>());
       verifyNever(() => launcher.open(any(), newTab: any(named: 'newTab')));
@@ -78,14 +83,19 @@ void main() {
     test('opens http links in a new tab', () async {
       await repository().openLink('https://github.com/atharhasan');
 
-      verify(() => launcher.open(Uri.parse('https://github.com/atharhasan'), newTab: true))
-          .called(1);
+      verify(
+        () => launcher.open(
+          Uri.parse('https://github.com/atharhasan'),
+          newTab: true,
+        ),
+      ).called(1);
     });
 
     test('opens tel links in place', () async {
       await repository().openLink('tel:+201126223833');
 
-      verify(() => launcher.open(Uri.parse('tel:+201126223833'), newTab: false)).called(1);
+      verify(() => launcher.open(Uri.parse('tel:+201126223833'), newTab: false))
+          .called(1);
     });
 
     test('rejects a link without a scheme', () async {
@@ -98,18 +108,23 @@ void main() {
 
   group('CV availability', () {
     const bundled = CvSource(assetPath: 'assets/docs/cv.pdf', externalUrl: '');
-    const hosted = CvSource(assetPath: 'assets/docs/cv.pdf', externalUrl: 'https://cdn.dev/cv.pdf');
+    const hosted = CvSource(
+      assetPath: 'assets/docs/cv.pdf',
+      externalUrl: 'https://cdn.dev/cv.pdf',
+    );
     const nothing = CvSource(assetPath: '', externalUrl: '');
 
     test('is available on web when the asset is bundled', () async {
-      when(() => cvAssets.exists('assets/docs/cv.pdf')).thenAnswer((_) async => true);
+      when(() => cvAssets.exists('assets/docs/cv.pdf'))
+          .thenAnswer((_) async => true);
 
       final result = await repository(isWeb: true).isCvAvailable(bundled);
 
       expect((result as Success<bool>).data, isTrue);
     });
 
-    test('is unavailable on Android when only a bundled asset exists', () async {
+    test('is unavailable on Android when only a bundled asset exists',
+        () async {
       when(() => cvAssets.exists(any())).thenAnswer((_) async => true);
 
       final result = await repository().isCvAvailable(bundled);
@@ -133,13 +148,17 @@ void main() {
       expect((result as Success<bool>).data, isFalse);
     });
 
-    test('openCv serves the bundled asset path on web', () async {
+    test('openCv downloads the bundled asset with its filename on web',
+        () async {
       when(() => cvAssets.exists(any())).thenAnswer((_) async => true);
 
       await repository(isWeb: true).openCv(bundled);
 
       verify(
-        () => launcher.open(Uri.parse('assets/assets/docs/cv.pdf'), newTab: true),
+        () => launcher.download(
+          Uri.parse('assets/assets/docs/cv.pdf'),
+          filename: 'cv.pdf',
+        ),
       ).called(1);
     });
 

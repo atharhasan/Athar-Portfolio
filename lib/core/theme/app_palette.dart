@@ -34,10 +34,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
         canvasTop: AppColors.nightTop,
         canvasBottom: AppColors.nightBottom,
         surface: AppColors.nightSurface,
-        glassFill: Color(0x14FFFFFF),
-        glassFillStrong: Color(0x1FFFFFFF),
-        glassBorder: Color(0x1FFFFFFF),
-        glassHighlight: Color(0x0DFFFFFF),
+        glassFill: Color(0xFF292239),
+        glassFillStrong: Color(0xFF342B47),
+        glassBorder: Color(0xFF4C415E),
+        glassHighlight: Color(0xFF292239),
         cyan: AppColors.cyan,
         violet: AppColors.violet,
         magenta: AppColors.magenta,
@@ -45,21 +45,21 @@ class AppPalette extends ThemeExtension<AppPalette> {
         textPrimary: AppColors.nightTextPrimary,
         textSecondary: AppColors.nightTextSecondary,
         textMuted: AppColors.nightTextMuted,
-        shadow: Color(0x66000000),
-        auroraCyan: Color(0x5522D3EE),
-        auroraViolet: Color(0x558B5CF6),
-        auroraMagenta: Color(0x33F472B6),
-        starField: Color(0x40FFFFFF),
+        shadow: Color(0x33000000),
+        auroraCyan: Color(0x28C7B4F4),
+        auroraViolet: Color(0x18A98CDE),
+        auroraMagenta: Color(0x14E0CFF8),
+        starField: Color(0x16FFFFFF),
       );
 
   factory AppPalette.light() => const AppPalette(
         canvasTop: AppColors.dayTop,
         canvasBottom: AppColors.dayBottom,
         surface: AppColors.daySurface,
-        glassFill: Color(0xB3FFFFFF),
-        glassFillStrong: Color(0xE6FFFFFF),
-        glassBorder: Color(0x140B1020),
-        glassHighlight: Color(0x0A0B1020),
+        glassFill: Color(0xFFFFFDFF),
+        glassFillStrong: Color(0xFFFFFFFF),
+        glassBorder: Color(0xFFDCD3EA),
+        glassHighlight: Color(0xFFFFFDFF),
         cyan: AppColors.cyanDeep,
         violet: AppColors.violetDeep,
         magenta: AppColors.magentaDeep,
@@ -67,11 +67,11 @@ class AppPalette extends ThemeExtension<AppPalette> {
         textPrimary: AppColors.dayTextPrimary,
         textSecondary: AppColors.dayTextSecondary,
         textMuted: AppColors.dayTextMuted,
-        shadow: Color(0x1A0B1020),
-        auroraCyan: Color(0x3322D3EE),
-        auroraViolet: Color(0x338B5CF6),
-        auroraMagenta: Color(0x22F472B6),
-        starField: Color(0x140B1020),
+        shadow: Color(0x142B2238),
+        auroraCyan: Color(0x1769459F),
+        auroraViolet: Color(0x125C3C91),
+        auroraMagenta: Color(0x0C7653A0),
+        starField: Color(0x142B2238),
       );
 
   final Color canvasTop;
@@ -94,8 +94,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color auroraMagenta;
   final Color starField;
 
-  /// The signature cyan → violet → magenta sweep used by buttons, borders and
-  /// gradient text.
+  /// Shared lavender accent sweep for decorative gradients.
   LinearGradient get brandGradient => LinearGradient(
         colors: <Color>[cyan, violet, magenta],
         begin: Alignment.topLeft,
@@ -183,7 +182,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
 extension PaletteX on BuildContext {
   /// Shorthand for the active [AppPalette].
-  AppPalette get palette => Theme.of(this).extension<AppPalette>() ?? AppPalette.dark();
+  AppPalette get palette =>
+      Theme.of(this).extension<AppPalette>() ?? AppPalette.dark();
 
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 }

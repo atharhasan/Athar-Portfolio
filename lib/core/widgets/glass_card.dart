@@ -41,25 +41,18 @@ class GlassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final borderRadius = BorderRadius.circular(radius);
-    final borderColor = accent?.withValues(alpha: 0.45) ?? palette.glassBorder;
+    final borderColor = accent?.withValues(alpha: 0.25) ?? palette.glassBorder;
 
     Widget content = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
         border: Border.all(color: borderColor, width: borderWidth),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: <Color>[
-            strong ? palette.glassFillStrong : palette.glassFill,
-            palette.glassHighlight,
-          ],
-        ),
+        color: strong ? palette.glassFillStrong : palette.glassFill,
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: accent?.withValues(alpha: 0.16) ?? palette.shadow,
-            blurRadius: accent != null ? 32 : 24,
-            spreadRadius: accent != null ? -6 : -10,
+            color: palette.shadow,
+            blurRadius: 18,
+            spreadRadius: -9,
             offset: const Offset(0, 12),
           ),
         ],

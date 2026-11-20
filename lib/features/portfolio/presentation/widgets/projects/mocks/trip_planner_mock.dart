@@ -11,8 +11,8 @@ class TripPlannerMock extends StatelessWidget {
 
   final Color accent;
 
-  static const List<({String city, String country, String nights})> _destinations =
-      <({String city, String country, String nights})>[
+  static const List<({String city, String country, String nights})>
+      _destinations = <({String city, String country, String nights})>[
     (city: 'Paris', country: 'France', nights: '3 nights'),
     (city: 'Rome', country: 'Italy', nights: '2 nights'),
     (city: 'Amsterdam', country: 'Netherlands', nights: '2 nights'),
@@ -40,7 +40,10 @@ class TripPlannerMock extends StatelessWidget {
               _Header(accent: accent, spin: t),
               const SizedBox(height: 10),
               if (thinking > 0)
-                Opacity(opacity: thinking, child: _ThinkingBlock(t: t, accent: accent))
+                Opacity(
+                  opacity: thinking,
+                  child: _ThinkingBlock(t: t, accent: accent),
+                )
               else
                 const SizedBox.shrink(),
               if (thinking <= 0) ...<Widget>[
@@ -83,11 +86,18 @@ class _Header extends StatelessWidget {
           child: Icon(Icons.auto_awesome_rounded, size: 13, color: accent),
         ),
         const SizedBox(width: 6),
-        Text(
-          'AITripMate',
-          style: AppTextStyles.mono(color: Colors.white, fontSize: 9, letterSpacing: 0.4),
+        Expanded(
+          child: Text(
+            'AITripMate',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.mono(
+              color: Colors.white,
+              fontSize: 9,
+              letterSpacing: 0.4,
+            ),
+          ),
         ),
-        const Spacer(),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
           decoration: BoxDecoration(
@@ -96,7 +106,11 @@ class _Header extends StatelessWidget {
           ),
           child: Text(
             'EUROPE · 7D',
-            style: AppTextStyles.mono(color: accent, fontSize: 6.5, letterSpacing: 0.8),
+            style: AppTextStyles.mono(
+              color: accent,
+              fontSize: 6.5,
+              letterSpacing: 0.8,
+            ),
           ),
         ),
       ],
@@ -117,7 +131,10 @@ class _ThinkingBlock extends StatelessWidget {
       children: <Widget>[
         Text(
           'Planning your trip…',
-          style: TextStyle(fontSize: 9, color: Colors.white.withValues(alpha: 0.75)),
+          style: TextStyle(
+            fontSize: 9,
+            color: Colors.white.withValues(alpha: 0.75),
+          ),
         ),
         const SizedBox(height: 10),
         for (int index = 0; index < 4; index++)
@@ -211,10 +228,17 @@ class _DestinationCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
                     gradient: LinearGradient(
-                      colors: <Color>[accent.withValues(alpha: 0.6), accent.withValues(alpha: 0.15)],
+                      colors: <Color>[
+                        accent.withValues(alpha: 0.6),
+                        accent.withValues(alpha: 0.15),
+                      ],
                     ),
                   ),
-                  child: const Icon(Icons.location_city_rounded, size: 12, color: Colors.white),
+                  child: const Icon(
+                    Icons.location_city_rounded,
+                    size: 12,
+                    color: Colors.white,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -224,18 +248,29 @@ class _DestinationCard extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         destination.city,
-                        style: AppTextStyles.mono(color: Colors.white, fontSize: 8.5, letterSpacing: 0),
+                        style: AppTextStyles.mono(
+                          color: Colors.white,
+                          fontSize: 8.5,
+                          letterSpacing: 0,
+                        ),
                       ),
                       Text(
                         destination.country,
-                        style: TextStyle(fontSize: 7, color: Colors.white.withValues(alpha: 0.5)),
+                        style: TextStyle(
+                          fontSize: 7,
+                          color: Colors.white.withValues(alpha: 0.5),
+                        ),
                       ),
                     ],
                   ),
                 ),
                 Text(
                   destination.nights,
-                  style: AppTextStyles.mono(color: accent, fontSize: 7, letterSpacing: 0),
+                  style: AppTextStyles.mono(
+                    color: accent,
+                    fontSize: 7,
+                    letterSpacing: 0,
+                  ),
                 ),
               ],
             ),
@@ -288,13 +323,19 @@ class _Itinerary extends StatelessWidget {
                           : null,
                     ),
                     const SizedBox(width: 7),
-                    Text(
-                      items[index],
-                      style: TextStyle(
-                        fontSize: 8,
-                        color: Colors.white.withValues(alpha: 0.4 + 0.45 * checked),
-                        decoration: checked > 0.8 ? TextDecoration.lineThrough : null,
-                        decorationColor: accent,
+                    Expanded(
+                      child: Text(
+                        items[index],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 8,
+                          color: Colors.white
+                              .withValues(alpha: 0.4 + 0.45 * checked),
+                          decoration:
+                              checked > 0.8 ? TextDecoration.lineThrough : null,
+                          decorationColor: accent,
+                        ),
                       ),
                     ),
                   ],

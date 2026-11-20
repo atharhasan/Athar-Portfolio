@@ -2,6 +2,7 @@ import 'package:athar_portfolio/features/portfolio/domain/entities/project.dart'
 import 'package:athar_portfolio/features/portfolio/presentation/widgets/projects/mocks/chat_consultation_mock.dart';
 import 'package:athar_portfolio/features/portfolio/presentation/widgets/projects/mocks/ride_map_mock.dart';
 import 'package:athar_portfolio/features/portfolio/presentation/widgets/projects/mocks/salon_booking_mock.dart';
+import 'package:athar_portfolio/features/portfolio/presentation/widgets/projects/mocks/stores_shopping_mock.dart';
 import 'package:athar_portfolio/features/portfolio/presentation/widgets/projects/mocks/trip_planner_mock.dart';
 import 'package:flutter/widgets.dart';
 
@@ -19,5 +20,6 @@ class ProjectMockView extends StatelessWidget {
         ProjectMock.map => RideMapMock(accent: accent),
         ProjectMock.trip => TripPlannerMock(accent: accent),
         ProjectMock.booking => SalonBookingMock(accent: accent),
+        ProjectMock.shop => StoresShoppingMock(accent: accent),
       };
 }

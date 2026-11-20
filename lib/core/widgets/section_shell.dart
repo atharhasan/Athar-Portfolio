@@ -5,7 +5,7 @@ import 'package:athar_portfolio/core/theme/app_palette.dart';
 import 'package:athar_portfolio/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-/// Shared frame for every page section: numbered eyebrow, gradient rule,
+/// Shared frame for every page section: numbered eyebrow, quiet rule,
 /// title, optional subtitle, then the section body — all width-capped and
 /// gutter-padded for the active breakpoint.
 class SectionShell extends StatelessWidget {
@@ -34,26 +34,50 @@ class SectionShell extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: context.pageGutter),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
+          constraints:
+              const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               RevealOnScroll(
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
-                    Text(
-                      (index + 1).toString().padLeft(2, '0'),
-                      style: AppTextStyles.mono(color: palette.cyan, fontSize: 13),
+                    Flexible(
+                      child: Text(
+                        '0${index + 1}  /  ${title.toUpperCase()}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.mono(
+                          color: palette.cyan,
+                          fontSize: 11,
+                          letterSpacing: 1.8,
+                        ),
+                      ),
                     ),
-                    const SizedBox(width: AppSpacing.md),
+                    if (!context.isMobile) ...<Widget>[
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Container(height: 1, color: palette.glassBorder),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 22),
+              RevealOnScroll(
+                delay: const Duration(milliseconds: 60),
+                child: Row(
+                  children: <Widget>[
                     Expanded(
                       child: Text(
                         title,
                         style: context.responsive<TextStyle?>(
-                          mobile: textTheme.headlineSmall,
-                          tablet: textTheme.headlineMedium,
-                          desktop: textTheme.headlineLarge,
+                          mobile: textTheme.displaySmall
+                              ?.copyWith(fontSize: 39, letterSpacing: -1.5),
+                          tablet:
+                              textTheme.displayMedium?.copyWith(fontSize: 52),
+                          desktop:
+                              textTheme.displayMedium?.copyWith(fontSize: 62),
                         ),
                       ),
                     ),
@@ -61,20 +85,8 @@ class SectionShell extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
-              RevealOnScroll(
-                delay: const Duration(milliseconds: 60),
-                child: Container(
-                  height: 2,
-                  width: context.responsive<double>(mobile: 96, tablet: 140),
-                  decoration: BoxDecoration(
-                    gradient: palette.brandGradient,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
               if (subtitle != null) ...<Widget>[
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: AppSpacing.md),
                 RevealOnScroll(
                   delay: const Duration(milliseconds: 100),
                   child: ConstrainedBox(
@@ -83,7 +95,12 @@ class SectionShell extends StatelessWidget {
                   ),
                 ),
               ],
-              SizedBox(height: context.responsive<double>(mobile: AppSpacing.xl, desktop: AppSpacing.xxl)),
+              SizedBox(
+                height: context.responsive<double>(
+                  mobile: AppSpacing.xl,
+                  desktop: AppSpacing.xxl,
+                ),
+              ),
               child,
             ],
           ),

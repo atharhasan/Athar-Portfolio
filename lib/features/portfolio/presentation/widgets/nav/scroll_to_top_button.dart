@@ -58,7 +58,8 @@ class ScrollToTopButton extends StatelessWidget {
               padding: const EdgeInsets.all(14),
               child: Icon(
                 Icons.arrow_upward_rounded,
-                color: context.isDarkMode ? const Color(0xFF04070F) : Colors.white,
+                color:
+                    context.isDarkMode ? const Color(0xFF21172F) : Colors.white,
               ),
             ),
           ),

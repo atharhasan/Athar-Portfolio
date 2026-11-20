@@ -72,7 +72,8 @@ class TopNavBar extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: context.pageGutter),
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
+                constraints:
+                    const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
                 child: Row(
                   children: <Widget>[
                     _NavLogo(
@@ -92,7 +93,8 @@ class TopNavBar extends StatelessWidget {
                             builder: (context, active, _) {
                               return Row(
                                 children: <Widget>[
-                                  for (final section in PortfolioSection.navItems)
+                                  for (final section
+                                      in PortfolioSection.navItems)
                                     _NavLink(
                                       section: section,
                                       isActive: active == section,
@@ -113,7 +115,8 @@ class TopNavBar extends StatelessWidget {
                       GradientButton(
                         label: 'Hire me',
                         icon: Icons.bolt_rounded,
-                        onPressed: () => onSectionSelected(PortfolioSection.contact),
+                        onPressed: () =>
+                            onSectionSelected(PortfolioSection.contact),
                       ),
                     ] else ...<Widget>[
                       const SizedBox(width: AppSpacing.xs),
@@ -131,7 +134,11 @@ class TopNavBar extends StatelessWidget {
 }
 
 class _NavLogo extends StatelessWidget {
-  const _NavLogo({required this.initials, required this.name, required this.onTap});
+  const _NavLogo({
+    required this.initials,
+    required this.name,
+    required this.onTap,
+  });
 
   final String initials;
   final String name;
@@ -145,7 +152,10 @@ class _NavLogo extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xs,
+        ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -160,7 +170,9 @@ class _NavLogo extends StatelessWidget {
               child: Text(
                 initials,
                 style: AppTextStyles.mono(
-                  color: context.isDarkMode ? const Color(0xFF04070F) : Colors.white,
+                  color: context.isDarkMode
+                      ? const Color(0xFF21172F)
+                      : Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
@@ -210,15 +222,21 @@ class _NavLinkState extends State<_NavLink> {
         onTap: widget.onTap,
         behavior: HitTestBehavior.opaque,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm + 2, vertical: AppSpacing.sm),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm + 2,
+            vertical: AppSpacing.sm,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               AnimatedDefaultTextStyle(
                 duration: AppDurations.fast,
                 style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                      color: highlighted ? palette.textPrimary : palette.textSecondary,
-                      fontWeight: widget.isActive ? FontWeight.w600 : FontWeight.w500,
+                      color: highlighted
+                          ? palette.textPrimary
+                          : palette.textSecondary,
+                      fontWeight:
+                          widget.isActive ? FontWeight.w600 : FontWeight.w500,
                     ),
                 child: Text(widget.section.label),
               ),
@@ -296,7 +314,9 @@ class _MobileMenuButton extends StatelessWidget {
       backgroundColor: Colors.transparent,
       builder: (sheetContext) {
         return ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusXl)),
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppSpacing.radiusXl),
+          ),
           child: BackdropFilter(
             filter: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22),
             child: Container(
@@ -325,7 +345,11 @@ class _MobileMenuButton extends StatelessWidget {
                           section.label,
                           style: Theme.of(sheetContext).textTheme.titleMedium,
                         ),
-                        trailing: Icon(Icons.arrow_outward_rounded, size: 18, color: palette.cyan),
+                        trailing: Icon(
+                          Icons.arrow_outward_rounded,
+                          size: 18,
+                          color: palette.cyan,
+                        ),
                         onTap: () => Navigator.of(sheetContext).pop(section),
                       ),
                   ],

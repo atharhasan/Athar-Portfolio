@@ -26,7 +26,7 @@ import 'package:athar_portfolio/features/portfolio/presentation/widgets/sections
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// One scrolling page. The aurora sits behind, the nav floats above, and the
+/// One scrolling page. The canvas sits behind, the nav floats above, and the
 /// content in between switches on the cubit state.
 class PortfolioPage extends StatefulWidget {
   const PortfolioPage({super.key});
@@ -38,7 +38,7 @@ class PortfolioPage extends StatefulWidget {
 class _PortfolioPageState extends State<PortfolioPage> {
   final ScrollController _scrollController = ScrollController();
 
-  /// Notifiers instead of `setState`: the aurora, nav bar and back-to-top
+  /// Notifiers instead of `setState`: the canvas, nav bar and back-to-top
   /// button each listen to just the value they need, so scrolling never
   /// rebuilds the page tree.
   final ValueNotifier<double> _scrollOffset = ValueNotifier<double>(0);
@@ -91,7 +91,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
     final target = _scrollController.offset +
         box.localToGlobal(Offset.zero).dy -
-        (section == PortfolioSection.home ? 0 : AppSpacing.navBarHeight + AppSpacing.lg);
+        (section == PortfolioSection.home
+            ? 0
+            : AppSpacing.navBarHeight + AppSpacing.lg);
 
     await _scrollController.animateTo(
       target.clamp(0, _scrollController.position.maxScrollExtent),
@@ -120,7 +122,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
             // Only this subtree rebuilds when the content loads.
             child: BlocBuilder<PortfolioCubit, PortfolioState>(
               builder: (context, state) => switch (state) {
-                PortfolioInitial() || PortfolioLoading() => const _LoadingView(),
+                PortfolioInitial() ||
+                PortfolioLoading() =>
+                  const _LoadingView(),
                 PortfolioError(:final message) => _ErrorView(message: message),
                 PortfolioLoaded(:final portfolio) => _PortfolioContent(
                     portfolio: portfolio,
@@ -201,56 +205,60 @@ class _PortfolioContent extends StatelessWidget {
           }
         },
         child: Scrollbar(
-        controller: scrollController,
-        child: SingleChildScrollView(
           controller: scrollController,
-          child: Column(
-            children: <Widget>[
-              HeroSection(
-                key: sectionKeys[PortfolioSection.home],
-                profile: portfolio.profile,
-                stats: portfolio.stats,
-                onViewWork: () => onSectionSelected(PortfolioSection.projects),
-                onContact: () => onSectionSelected(PortfolioSection.contact),
-              ),
-              SizedBox(height: gap),
-              AboutSection(
-                key: sectionKeys[PortfolioSection.about],
-                profile: portfolio.profile,
-                experiences: portfolio.experiences,
-              ),
-              SizedBox(height: gap),
-              ExperienceSection(
-                key: sectionKeys[PortfolioSection.experience],
-                experiences: portfolio.experiences,
-              ),
-              SizedBox(height: gap),
-              ProjectsSection(
-                key: sectionKeys[PortfolioSection.projects],
-                projects: portfolio.projects,
-              ),
-              SizedBox(height: gap),
-              SkillsSection(
-                key: sectionKeys[PortfolioSection.skills],
-                skillGroups: portfolio.skillGroups,
-                allSkills: portfolio.allSkills,
-              ),
-              SizedBox(height: gap),
-              CredentialsSection(
-                key: sectionKeys[PortfolioSection.credentials],
-                credentials: portfolio.credentials,
-                education: portfolio.education,
-              ),
-              SizedBox(height: gap),
-              ContactSection(
-                key: sectionKeys[PortfolioSection.contact],
-                profile: portfolio.profile,
-                channels: portfolio.contactChannels,
-              ),
-              SizedBox(height: gap * 0.5),
-              FooterSection(profile: portfolio.profile),
-            ],
-          ),
+          child: SingleChildScrollView(
+            controller: scrollController,
+            child: Column(
+              children: <Widget>[
+                HeroSection(
+                  key: sectionKeys[PortfolioSection.home],
+                  profile: portfolio.profile,
+                  stats: portfolio.stats,
+                  featuredProject: portfolio.projects.isEmpty
+                      ? null
+                      : portfolio.projects.first,
+                  onViewWork: () =>
+                      onSectionSelected(PortfolioSection.projects),
+                  onContact: () => onSectionSelected(PortfolioSection.contact),
+                ),
+                SizedBox(height: gap),
+                AboutSection(
+                  key: sectionKeys[PortfolioSection.about],
+                  profile: portfolio.profile,
+                  experiences: portfolio.experiences,
+                ),
+                SizedBox(height: gap),
+                ExperienceSection(
+                  key: sectionKeys[PortfolioSection.experience],
+                  experiences: portfolio.experiences,
+                ),
+                SizedBox(height: gap),
+                ProjectsSection(
+                  key: sectionKeys[PortfolioSection.projects],
+                  projects: portfolio.projects,
+                ),
+                SizedBox(height: gap),
+                SkillsSection(
+                  key: sectionKeys[PortfolioSection.skills],
+                  skillGroups: portfolio.skillGroups,
+                  allSkills: portfolio.allSkills,
+                ),
+                SizedBox(height: gap),
+                CredentialsSection(
+                  key: sectionKeys[PortfolioSection.credentials],
+                  credentials: portfolio.credentials,
+                  education: portfolio.education,
+                ),
+                SizedBox(height: gap),
+                ContactSection(
+                  key: sectionKeys[PortfolioSection.contact],
+                  profile: portfolio.profile,
+                  channels: portfolio.contactChannels,
+                ),
+                SizedBox(height: gap * 0.5),
+                FooterSection(profile: portfolio.profile),
+              ],
+            ),
           ),
         ),
       ),
@@ -272,10 +280,14 @@ class _LoadingView extends StatelessWidget {
           SizedBox(
             width: 34,
             height: 34,
-            child: CircularProgressIndicator(strokeWidth: 2, color: palette.cyan),
+            child:
+                CircularProgressIndicator(strokeWidth: 2, color: palette.cyan),
           ),
           const SizedBox(height: AppSpacing.md),
-          Text('Loading portfolio…', style: Theme.of(context).textTheme.bodyMedium),
+          Text(
+            'Loading portfolio…',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
         ],
       ),
     );
